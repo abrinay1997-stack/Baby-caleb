@@ -106,10 +106,16 @@
   // esperando: error 522. Una ruta no crea ningún registro — intercepta lo que
   // ya pasa por ahí, porque ese CNAME está proxiado—, así que convive con él y
   // el Worker contesta su 301 a la raíz (F1.9).
-  "routes": [
-    { "pattern": "babycaleb.com", "custom_domain": true },
-    { "pattern": "www.babycaleb.com/*", "zone_name": "babycaleb.com" }
-  ],
+  //
+  // 2026-11-27: babycaleb.com y www pasan al sistema nuevo del dueño (el Worker
+  // `sistemabk`, repositorio juanarrietabusiness-pixel/System-Baby-Cale,
+  // docs/DOMINIO.md). Esta web los SUELTA: si este archivo los siguiera
+  // pidiendo, el siguiente push a main se los volvería a quitar al sistema
+  // nuevo (wrangler sin terminal se lleva un dominio ajeno sin preguntar).
+  // La web sigue viva en su `workers.dev`, para volver atrás: se vuelven a
+  // poner las dos rutas de arriba y se despliega.
+  "routes": [],
+  "workers_dev": true,
 
   // SITE_URL manda sobre el `Host` de la petición: con el Host, el canónico de
   // una vista previa apuntaría a la vista previa y Google indexaría esa.
@@ -154,6 +160,10 @@
   "vars": {
     "VERSION": "dev",
     "SITE_URL": "https://babycaleb.com",
+    // Dónde responde ESTA web desde que soltó el dominio (2026-11-27). La
+    // comprobación del despliegue (.github/workflows/web.yml) mira aquí: en
+    // SITE_URL ya contesta el sistema nuevo, no esta web.
+    "URL_SALUD": "https://babycaleb-web.juanarrietabusiness.workers.dev",
     "CF_ANALYTICS_TOKEN": "",
     "META_PIXEL_ID": "",
     "INDEXABLE": ""

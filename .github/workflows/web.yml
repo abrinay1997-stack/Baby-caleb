@@ -207,7 +207,10 @@ jobs:
             // Solo las líneas que EMPIEZAN por //: quitar cualquier // rompería
             // las URLs de dentro de las cadenas.
             const limpio = crudo.replace(/^\s*\/\/.*$/gm, "");
-            const url = JSON.parse(limpio).vars?.SITE_URL;
+            // URL_SALUD: dónde responde esta web desde que soltó babycaleb.com
+            // (2026-11-27); sin ella, SITE_URL como antes.
+            const vars = JSON.parse(limpio).vars ?? {};
+            const url = vars.URL_SALUD || vars.SITE_URL;
             if (!url) { console.error("falta vars.SITE_URL en wrangler.jsonc"); process.exit(1); }
             process.stdout.write(url);
           ')"
